@@ -1,0 +1,116 @@
+<html>
+<head>
+    <title>Grid</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h2 {
+            text-align: center;
+            color: red;
+            font-weight: bold;
+        }
+        form {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            max-width: 400px;
+            margin: auto;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        label {
+            font-weight: bold;
+            color: #333;
+        }
+        input, select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            outline: none;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+        input:focus, select:focus {
+            border-color: #28a745;
+            box-shadow: 0 0 5px rgba(40,167,69,0.5);
+        }
+        .radio-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            color: black;
+        }
+        .gender-box {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            background: #fff;
+            min-height: 20px;
+            font-size: 14px;
+            color: black;
+        }
+        button {
+            padding: 12px;
+            background: #28a745;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #218838;
+        }
+    </style>
+</head>
+<body>
+    <h2>Student Registration Form</h2>
+    <form>
+        <label for="full name">Full Name:</label>
+        <input type="text" id="full name" name="full name" required>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="course">Course Selection:</label>
+        <select id="course" name="Course Selection" required>
+            <option value="">--Select a Course--</option>
+            <option value="cs">Computer Science</option>
+            <option value="biz">Business</option>
+            <option value="arts">Arts</option>
+        </select>
+
+        <label for="gender">Gender:</label>
+        <div class="radio-options">
+            <div class="gender-box" id="selectedGender">[Select gender]</div>
+            <label><input type="radio" name="gender" value="Male"> Male</label>
+            <label><input type="radio" name="gender" value="Female"> Female</label>
+        </div>
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+
+        <label for="confirm password">Confirm Password:</label>
+        <input type="password" id="confirm password" name="confirm password" required>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <script>
+        // Show selected gender in the box
+        const radios = document.querySelectorAll('input[name="gender"]');
+        const genderBox = document.getElementById("selectedGender");
+
+        radios.forEach(radio => {
+            radio.addEventListener("change", () => {
+                genderBox.textContent = radio.value;
+            });
+        });
+    </script>
+</body>
+</html>

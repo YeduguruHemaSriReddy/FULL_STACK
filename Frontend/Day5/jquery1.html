@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <h2>Use jQuery</h2>
+    <h3>Manipulation Techniques</h3>
+    <button id="btn">Click Me</button>
+    <div class="test">
+        <p>In this program i am using
+            jQuery for DOM manipulation.
+        </p>
+    </div>
+    <input type="text" id="myInput">
+    <p id="output">This is text</p>
+    <ul id="list">
+        <li>Item 1</li>
+    </ul>
+    <button id="add">Add Item</button>
+    <button id="addf">Add item first</button>
+    <button id="remove">Remove Item</button>
+
+    <script>
+        $(document).ready(function () {
+            $("#btn").click(function () {
+                $("h2").text("Button Clicked!");
+                $("h3").text("Button Clicked! Duplicate");
+                $(".test").css("background-color", "yellow");
+                $("p").css("font-weight", "bold");
+            });
+            $("#add").click(function () {
+                $("#list").append("<li>New Item appended from script</li>");
+            });
+            $("#addf").click(function () {
+                $("#list").prepend("<li>New Item prepended from script</li>");
+            });
+            $("#remove").click(function () {
+                $("#list li:first").remove();
+            });
+
+
+            $("#myInput").keydown(function () {
+                let val = $("#myInput").val();
+                $("#output").text(val);
+            });
+            $("#btn").dblclick(function () {
+                $("h2").text("Button Clicked Twice!");
+                $("h3").text("Button Clicked! Twice Duplicate");
+                $(".test").css("background-color", "orange");
+                $("p").css("font-weight", "calibri");
+            });
+            $("#btn").hover(function () {
+                $("h2").text("Button Clicked but Hovered!");
+                $("h3").text("Button  and Hovered! Duplicate");
+                $(".test").css("background-color", "cyan");
+                $("p").css("font-weight", "italic");
+            });
+        });
+    </script>
+</body>
+</html>

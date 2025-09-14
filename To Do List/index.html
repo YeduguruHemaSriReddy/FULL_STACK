@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>To-Do List using jQuery</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-color: #fdfdfd;
+      padding: 50px 25px;
+    }
+
+    h2 {
+      color: #444;
+      font-size: 22px;
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+
+    ul {
+      list-style-type: none;
+      padding: 0;
+      margin: 0;
+      width: 100%;
+      max-width: 450px;
+    }
+
+    li {
+      background: #f9f9f9;
+      margin: 12px 0;
+      padding: 14px 18px;
+      border-radius: 8px;
+      font-size: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    li:hover {
+      background: #f1f1f1;
+    }
+
+    /* ✅ Strike-through only the text */
+    .done {
+      text-decoration: line-through;
+      color: gray;
+    }
+
+    button {
+      padding: 8px 14px;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .completeBtn {
+      background: #007bff;
+    }
+    .completeBtn:hover { background: #0069d9; }
+
+    .deleteBtn {
+      background: #dc3545;
+    }
+    .deleteBtn:hover { background: #c82333; }
+
+    #addBtn {
+      background: #28a745;
+      margin-left: 10px;
+    }
+    #addBtn:hover { background: #218838; }
+
+    input[type="text"] {
+      padding: 10px;
+      width: 240px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    .input-container {
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>To-Do List App </h2>
+  <div class="input-container">
+    <input type="text" id="taskInput" placeholder="Enter a task">
+    <button id="addBtn">Add Task</button>
+  </div>
+
+  <!-- Empty task list initially -->
+  <ul id="taskList"></ul>
+
+  <script>
+    $(document).ready(function(){
+
+      // Add new task
+      $("#addBtn").click(function(){
+        let taskText = $("#taskInput").val().trim();
+        if(taskText !== ""){
+          $("#taskList").append(
+            `<li>
+               <span class="taskText">${taskText}</span>
+               <div>
+                 <button class="completeBtn">Complete</button>
+                 <button class="deleteBtn">Delete</button>
+               </div>
+             </li>`
+          );
+          $("#taskInput").val(""); // clear input
+        } else {
+          alert("Please enter a task!");
+        }
+      });
+
+      // Mark only the text as complete
+      $(document).on("click", ".completeBtn", function(){
+        $(this).closest("li").find(".taskText").toggleClass("done");
+      });
+
+      // Delete task
+      $(document).on("click", ".deleteBtn", function(){
+        $(this).closest("li").remove();
+      });
+    });
+  </script>
+</body>
+</html>
